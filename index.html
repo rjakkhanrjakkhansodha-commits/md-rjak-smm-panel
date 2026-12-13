@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MD RJAK SMM PANEL</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f3f4f8;
+color:#222;
+}
+header{
+background:#17152e;
+color:white;
+padding:25px 15px;
+text-align:center;
+}
+header h1{margin:0;color:#ffcc55}
+header p{margin-bottom:0}
+.container{padding:18px;max-width:650px;margin:auto}
+.card{
+background:white;
+padding:20px;
+border-radius:14px;
+margin-bottom:16px;
+box-shadow:0 3px 12px #00000010;
+}
+.card h2{margin-top:0}
+button{
+background:#6255dc;
+color:white;
+border:0;
+padding:13px;
+border-radius:8px;
+width:100%;
+font-size:16px;
+margin-top:10px;
+}
+input{
+width:100%;
+padding:13px;
+border:1px solid #ddd;
+border-radius:8px;
+margin:8px 0;
+}
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+.stat{
+background:#eeeaff;
+padding:18px;
+border-radius:12px;
+text-align:center;
+}
+.stat h2{color:#6255dc;margin:8px}
+footer{text-align:center;padding:20px;color:#777}
+</style>
+</head>
+<body>
+
+<header>
+<h1>MD RJAK</h1>
+<p>Social Media Management Panel</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>📊 Dashboard</h2>
+<div class="stats">
+<div class="stat">
+Instagram
+<h2>0</h2>
+Followers
+</div>
+<div class="stat">
+Instagram
+<h2>0</h2>
+Likes
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>📸 Instagram Manager</h2>
+<input placeholder="Instagram Username">
+<button onclick="alert('Instagram account tracking setup required')">
+Track Account
+</button>
+</div>
+
+<div class="card">
+<h2>🟢 WhatsApp Poll Manager</h2>
+<input id="question" placeholder="Enter Poll Question">
+<input id="option1" placeholder="Option 1">
+<input id="option2" placeholder="Option 2">
+<button onclick="createPoll()">Create Demo Poll</button>
+<div id="poll"></div>
+</div>
+
+<div class="card">
+<h2>👑 Admin Panel</h2>
+<p>MD RJAK SMM PANEL</p>
+<p>Welcome Admin!</p>
+</div>
+
+</div>
+
+<footer>
+© 2026 MD RJAK SMM PANEL
+</footer>
+
+<script>
+function createPoll(){
+let q=document.getElementById('question').value;
+let a=document.getElementById('option1').value;
+let b=document.getElementById('option2').value;
+
+if(!q||!a||!b){
+alert('Please fill all fields');
+return;
+}
+
+document.getElementById('poll').innerHTML=
+'<h3>'+q+'</h3>'+
+'<button onclick="vote(1)">'+a+'</button>'+
+'<button onclick="vote(2)">'+b+'</button>'+
+'<p id="result">Votes: 0</p>';
+}
+let votes=0;
+function vote(n){
+votes++;
+document.getElementById('result').innerText='Votes: '+votes;
+}
+</script>
+
+</body>
+</html>
